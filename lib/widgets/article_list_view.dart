@@ -13,8 +13,8 @@ class ArticleListView extends StatelessWidget {
     return BlocBuilder<AppCubit,AppState>(builder: (context,state){
     if(state is SuccessState){
         return SliverList.builder(itemBuilder: (context,index){
-          return ArticleItem(article: Article(title: "", description: null, url: "", urlToImage: "images\logo27-1000x1000-1.png"));
-        },itemCount: 5,);
+        return ArticleItem(article: state.articles![index]);       
+         },itemCount: state.articles?.length);
       }
       else if (state is ErrorState){
         return SliverToBoxAdapter(child: Text("Error"));

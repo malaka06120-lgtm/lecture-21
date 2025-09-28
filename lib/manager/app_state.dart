@@ -3,7 +3,7 @@ abstract class AppState {}
 class initialState extends AppState{}
 class loadingState extends AppState{}
 class SuccessState extends AppState{
- final List<Article>?articles;
+ final List<Article> articles;
 
   SuccessState({required this.articles});
 }

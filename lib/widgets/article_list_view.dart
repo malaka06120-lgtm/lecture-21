@@ -5,6 +5,7 @@ import 'package:news_app/manager/app_state.dart';
 import 'package:news_app/model/article.dart';
 import 'package:news_app/network/api_services.dart';
 import 'package:news_app/widgets/article_item1.dart';
+import 'package:news_app/widgets/article_shimmer.dart';
 class ArticleListView extends StatelessWidget {
   const ArticleListView({super.key});
 
@@ -13,13 +14,13 @@ class ArticleListView extends StatelessWidget {
     return BlocBuilder<AppCubit,AppState>(builder: (context,state){
     if(state is SuccessState){
         return SliverList.builder(itemBuilder: (context,index){
-        return ArticleItem(article: state.articles![index]);       
-         },itemCount: state.articles?.length);
+        return ArticleItem(article: state.articles[index]);       
+         },itemCount: state.articles.length);
       }
       else if (state is ErrorState){
         return SliverToBoxAdapter(child: Text("Error"));
       }
-      return SliverToBoxAdapter(child: const Center(child: CircularProgressIndicator(),));
+      return SliverToBoxAdapter(child: const Center(child: ArticleShimmer(),));
     });
   }
 }

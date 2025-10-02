@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:news_app/model/category.dart' show newsCategory;
-import 'package:news_app/widgets/caegory_item.dart' show CategoryItem;
+import 'package:news_app/news_app/model/category.dart';
+import 'package:news_app/news_app/widgets/caegory_item.dart';
 class CategoryListView extends StatelessWidget {
   const CategoryListView({super.key});
 

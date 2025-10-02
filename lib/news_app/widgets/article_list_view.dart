@@ -1,11 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news_app/manager/app_cubit.dart';
-import 'package:news_app/manager/app_state.dart';
-import 'package:news_app/model/article.dart';
-import 'package:news_app/network/api_services.dart';
-import 'package:news_app/widgets/article_item1.dart';
-import 'package:news_app/widgets/article_shimmer.dart';
+import 'package:news_app/news_app/manager/app_cubit.dart';
+import 'package:news_app/news_app/manager/app_state.dart';
+import 'package:news_app/news_app/widgets/article_item1.dart';
+import 'package:news_app/news_app/widgets/article_shimmer.dart';
 class ArticleListView extends StatelessWidget {
   const ArticleListView({super.key});
 

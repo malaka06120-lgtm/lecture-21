@@ -1,5 +1,5 @@
 import'package:dio/dio.dart';
-import 'package:news_app/model/article.dart';
+import 'package:news_app/news_app/model/article.dart';
 class ApiServices {
   Dio dio = Dio();
   

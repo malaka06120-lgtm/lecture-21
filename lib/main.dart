@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news_app/manager/app_cubit.dart';
-import 'package:news_app/model/category.dart';
-import 'package:news_app/screens/homescreen.dart';
+import 'package:news_app/homescreen.dart';
+import 'package:news_app/splash.dart';
 void main(List<String> args) {
-  runApp(newsApp());
+  runApp(NewsApp());
 }
-class newsApp extends StatelessWidget {
-  const newsApp({super.key});
+class NewsApp extends StatelessWidget {
+  const NewsApp({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(create: (context)=>AppCubit()..getArticle("general"),
-    child: const MaterialApp(
-      home: Homescreen(
+    return  MaterialApp(
+     routes: {
+        "Home Screen": (context) => const PrimaryHomescreen(),
+      },
+      home: const Splash()
 
-      ),
-    ),);
+      
+    );
   }
 }

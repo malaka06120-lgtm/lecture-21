@@ -2,8 +2,8 @@
 
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:news_app/manager/app_cubit.dart';
-import 'package:news_app/model/category.dart';
+import 'package:news_app/news_app/manager/app_cubit.dart';
+import 'package:news_app/news_app/model/category.dart';
 import 'package:news_app/styles.dart' show AppStyles;
 
 class CategoryItem extends StatelessWidget {
@@ -21,15 +21,16 @@ class CategoryItem extends StatelessWidget {
         child: Column(
           children: [
             CircleAvatar(
-              radius: 40,
-              backgroundImage: NetworkImage(x.image),
-              backgroundColor: Colors.transparent,
-            ),
-            const SizedBox(height: 8),
-            Text(
+              radius: 60,
+              backgroundImage: AssetImage("images\1429038.jpg"),
+              backgroundColor: Colors.grey,
+              child: Text(
               x.name,
               style: AppStyles.textstyle30,
             ),
+            ),
+            const SizedBox(height: 8),
+            
           ],
         ),
       ),

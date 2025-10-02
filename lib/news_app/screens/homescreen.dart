@@ -1,23 +1,25 @@
-import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:news_app/model/category.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:news_app/news_app/manager/app_cubit.dart';
+import 'package:news_app/news_app/network/api_services.dart';
+import 'package:news_app/news_app/widgets/article_list_view.dart';
+import 'package:news_app/news_app/widgets/category_list_view.dart';
 import 'package:news_app/styles.dart';
-import 'package:news_app/widgets/article_list_view.dart';
-import 'package:news_app/widgets/caegory_item.dart';
-import 'package:news_app/widgets/category_list_view.dart';
-class Homescreen extends StatefulWidget {
-  const Homescreen({super.key});
+
+class NewsHomescreen extends StatefulWidget {
+  const NewsHomescreen({super.key});
   
   @override
-  State<Homescreen> createState() => _HomescreenState();
+  State<NewsHomescreen> createState() => _HomescreenState();
 }
 
-class _HomescreenState extends State<Homescreen> {
+class _HomescreenState extends State<NewsHomescreen> {
    bool isExpanded = false;
   @override
   Widget build(BuildContext context) {
-    return  Scaffold(
+    return  BlocProvider(create: (context)=>AppCubit(ApiServices())..getArticle("general"),
+    child:Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.teal,
         title: Text("News App",style: AppStyles.textstyle30,),
@@ -40,6 +42,6 @@ class _HomescreenState extends State<Homescreen> {
             ArticleListView() 
           ],
         ),
-      );
+      ));
   }
 }

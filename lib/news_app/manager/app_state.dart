@@ -1,7 +1,8 @@
-import 'package:news_app/model/article.dart';
+import 'package:news_app/news_app/model/article.dart';
+
 abstract class AppState {}
-class initialState extends AppState{}
-class loadingState extends AppState{}
+class InitialState extends AppState{}
+class LoadingState extends AppState{}
 class SuccessState extends AppState{
  final List<Article> articles;
 
